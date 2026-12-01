@@ -1,0 +1,19 @@
+# Web framework and server
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.5.0
+
+# Configuration
+python-dotenv>=1.0.0
+
+# AI agent stack (create_agent and HumanInTheLoopMiddleware require LangChain 1.x)
+langchain>=1.0.0
+langchain-groq>=1.0.0
+langgraph>=1.0.0
+
+# External APIs
+tavily-python>=0.5.0
+requests>=2.31.0
+
+# Used by agents.py for terminal output
+rich>=13.0.0

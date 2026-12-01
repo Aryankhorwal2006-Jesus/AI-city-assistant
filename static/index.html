@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI City Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside id="sidebar" class="sidebar">
+    <div class="logo"><span class="mark">◎</span> AI City Assistant</div>
+    <button id="newChat" class="btn primary">+ New chat</button>
+    <div class="quick">
+      <button id="qWeather" class="btn ghost">☀ Weather</button>
+      <button id="qNews" class="btn ghost">📰 News</button>
+    </div>
+    <div class="side-label">Recent conversations</div>
+    <nav id="chatList" class="chat-list"></nav>
+    <div class="side-foot">
+      <div id="status" class="badge off" title="Checking backend…"><i></i><span>Checking…</span></div>
+      <div class="row">
+        <button id="openSettings" class="btn ghost">⚙ Settings</button>
+        <button id="themeBtn" class="btn ghost" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <button id="menuBtn" class="btn ghost menu" aria-label="Open menu">☰</button>
+      <div class="top-info"><h1>AI City Assistant</h1><small id="sessInfo"></small></div>
+      <div id="topStatus" class="badge off"><i></i><span>Offline</span></div>
+      <button id="clearBtn" class="btn ghost">Clear chat</button>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+
+    <footer class="composer-wrap">
+      <div class="composer">
+        <textarea id="input" rows="1" maxlength="4000" placeholder="Ask about weather, news, or any city…"></textarea>
+        <span id="count" class="count">0/4000</span>
+        <button id="sendBtn" class="send" aria-label="Send" disabled>➤</button>
+      </div>
+      <p class="powered">Powered by Groq AI • LangChain • Tavily</p>
+    </footer>
+  </main>
+</div>
+
+<div id="approvalModal" class="modal" hidden>
+  <div class="dialog glass">
+    <h2>Approve tool call?</h2>
+    <p class="muted">The assistant wants to run the following. Nothing runs until you approve.</p>
+    <div id="actions"></div>
+    <p id="expiry" class="muted small"></p>
+    <div class="row end">
+      <button id="rejectBtn" class="btn ghost">Reject</button>
+      <button id="approveBtn" class="btn primary">Approve</button>
+    </div>
+  </div>
+</div>
+
+<div id="settingsModal" class="modal" hidden>
+  <div class="dialog glass">
+    <h2>Settings</h2>
+    <label class="field">Theme
+      <select id="themeSel"><option value="dark">Dark</option><option value="light">Light</option></select>
+    </label>
+    <label class="field">Backend API URL
+      <input id="apiUrl" type="url" placeholder="http://127.0.0.1:8000">
+    </label>
+    <div class="field">Backend status<dl id="hdetail" class="muted small"></dl></div>
+    <button id="clearAll" class="btn ghost danger">Clear all local chat history</button>
+    <p class="muted small">AI City Assistant v1.0 · Chats are stored in this browser only. Backend sessions live in server memory and may expire.</p>
+    <div class="row end"><button id="closeSettings" class="btn primary">Done</button></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
